@@ -77,6 +77,8 @@
     const a = document.createElement("a");
     a.className = "card";
     a.href = g.url;
+    a.target = "_blank";
+    a.rel = "noopener";
     a.style.background = g.color;
     a.innerHTML = `<div class="icon">${g.icon}</div><h2>${g.name}</h2><p>${g.text}</p><span class="play">▶ Грати</span>`;
     grid.appendChild(a);
