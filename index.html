@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ігрова Планета Костика</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    min-height: 100vh;
+    background: radial-gradient(circle at 20% 20%, #2b1b6b, #0a0a2a 70%);
+    color: #fff;
+    overflow-x: hidden;
+  }
+  .star {
+    position: fixed; width: 3px; height: 3px; background: #fff; border-radius: 50%;
+    animation: twinkle 2s infinite alternate; pointer-events: none;
+  }
+  @keyframes twinkle { from { opacity: 0.2; } to { opacity: 1; } }
+  header { text-align: center; padding: 40px 20px 20px; position: relative; z-index: 1; }
+  .planet { font-size: 90px; display: inline-block; animation: spin 8s linear infinite; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  h1 {
+    font-size: clamp(32px, 6vw, 60px);
+    background: linear-gradient(90deg, #ffde59, #ff7ae0, #59d8ff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-top: 10px;
+  }
+  header p { font-size: 22px; margin-top: 10px; color: #cfd8ff; }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px; padding: 30px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1;
+  }
+  a.card {
+    display: block; text-decoration: none; color: #fff;
+    border-radius: 24px; padding: 28px 20px; text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  a.card:hover { transform: translateY(-8px) scale(1.04); box-shadow: 0 16px 40px rgba(0,0,0,0.6); }
+  .icon { font-size: 70px; }
+  .card h2 { font-size: 26px; margin: 12px 0 8px; }
+  .card p { font-size: 18px; opacity: 0.95; }
+  .play {
+    display: inline-block; margin-top: 16px; padding: 10px 28px; font-size: 20px; font-weight: bold;
+    background: rgba(255,255,255,0.25); border-radius: 30px;
+  }
+  footer { text-align: center; padding: 30px; font-size: 18px; color: #aab4ff; position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="planet">🪐</div>
+  <h1>Ігрова Планета Костика</h1>
+  <p>Обирай гру і натискай «Грати»!</p>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<footer>Зроблено Костиком 🚀</footer>
+
+<script>
+  const games = [
+    { name: "Oceanic City 3D", text: "3D-місто, машини і завдання", icon: "🏙️", url: "https://anatoliistepaniuk.github.io/oceanic-city-3d/", color: "linear-gradient(135deg, #00b4db, #0083b0)" },
+    { name: "Oceanic Overdrive", text: "3D-місто з поліцією", icon: "🚓", url: "https://anatoliistepaniuk.github.io/oceanic-overdrive/", color: "linear-gradient(135deg, #ff416c, #ff4b2b)" },
+    { name: "Escape Oceanic Terraria", text: "Втечи з океанського світу", icon: "🌊", url: "https://anatoliistepaniuk.github.io/oceanic-terraria/", color: "linear-gradient(135deg, #11998e, #38ef7d)" },
+    { name: "Oceanic Terraria Life", text: "Поліція і в'язниця", icon: "👮", url: "https://anatoliistepaniuk.github.io/oceanic-terraria-life/", color: "linear-gradient(135deg, #8e2de2, #4a00e0)" },
+    { name: "Air Battle", text: "Повітряний морський бій до 3 гравців", icon: "✈️", url: "https://anatoliistepaniuk.github.io/air-battle/", color: "linear-gradient(135deg, #f7971e, #ffd200)" },
+    { name: "Pyrogy Flags", text: "Вгадай країну за прапором", icon: "🚩", url: "https://anatoliistepaniuk.github.io/pyrogy-flags/", color: "linear-gradient(135deg, #fc466b, #3f5efb)" },
+    { name: "Link Earth", text: "Вгадай країну, коли зникають літери", icon: "🌍", url: "https://anatoliistepaniuk.github.io/linkearth/", color: "linear-gradient(135deg, #1b4965, #7abfc4)" },
+    { name: "My Country and Flag", text: "Мій прапор", icon: "🏳️", url: "https://anatoliistepaniuk.github.io/myCountryAndFlag/", color: "linear-gradient(135deg, #e96443, #904e95)" },
+    { name: "Find Shape", text: "Знайди фігуру", icon: "🔷", url: "https://anatoliistepaniuk.github.io/FindShape/", color: "linear-gradient(135deg, #56ab2f, #a8e063)" }
+  ];
+  const grid = document.getElementById("grid");
+  games.forEach(g => {
+    const a = document.createElement("a");
+    a.className = "card";
+    a.href = g.url;
+    a.style.background = g.color;
+    a.innerHTML = `<div class="icon">${g.icon}</div><h2>${g.name}</h2><p>${g.text}</p><span class="play">▶ Грати</span>`;
+    grid.appendChild(a);
+  });
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement("div");
+    s.className = "star";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.top = Math.random() * 100 + "vh";
+    s.style.animationDelay = Math.random() * 2 + "s";
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
